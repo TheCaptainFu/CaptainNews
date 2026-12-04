@@ -1,7 +1,7 @@
 // ─── Imports ───────────────────────────────────────────────────────────────────
 
-import { categoryDisplayNames, categoryAccents, sourceUrls, INITIAL_VISIBLE_COUNT } from './config.js?v=93';
-import { stripHtml, timeAgo, escapeHtml, safeUrl } from './utils.js?v=93';
+import { categoryDisplayNames, categoryAccents, sourceUrls, INITIAL_VISIBLE_COUNT } from './config.js?v=94';
+import { stripHtml, timeAgo, escapeHtml, safeUrl } from './utils.js?v=94';
 
 // ─── Public API ────────────────────────────────────────────────────────────────
 
@@ -87,13 +87,14 @@ export function buildSection(categoryKey, rawArticles) {
     return section;
 }
 
-// ─── Θέμα της ημέρας (homepage) ────────────────────────────────────────────────
-// The story the most sources wrote about in the last 24 hours, from the merged
-// groups of js/dedupe.js. With ~30 articles per category a story rarely reaches
-// more than 2 sources, so 2 is enough; on equal sources, hard news beats
-// entertainment, then the newer story wins.
+// ─── «Μιλάμε όλοι» (homepage) ──────────────────────────────────────────────────
+// The story the most sources are writing about right now, from the merged groups
+// of js/dedupe.js. Only shown when 3+ sources cover it: the feeds hold just the
+// latest ~30 articles per category (for Ελλάδα that's under half an hour), so 2
+// sources is often coincidence. No strong story → no card. On equal sources, hard
+// news beats entertainment, then the newer story wins.
 
-const TOP_STORY_MIN_SOURCES = 2;
+const TOP_STORY_MIN_SOURCES = 3;
 const TOP_STORY_MAX_AGE_H   = 24;
 const TOP_STORY_CATEGORIES  = ['politics_greece', 'greece_news', 'world_politics', 'sports', 'technology'];
 
@@ -128,7 +129,7 @@ export function buildTopStory(data, now = Date.now()) {
                  class="shrink-0 w-[84px] h-[64px] md:w-[132px] md:h-[78px] rounded-[8px] object-cover bg-zinc-800">` : ''}
             <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-x-[10px] gap-y-[4px] mb-[6px]">
-                    <span class="bg-[#f2d06f] text-black font-condensed font-bold text-[10px] leading-[14px] uppercase tracking-widest px-[8px] py-[2px] rounded-full">Θέμα της ημέρας</span>
+                    <span class="bg-[#f2d06f] text-black font-condensed font-bold text-[10px] leading-[14px] uppercase tracking-widest px-[8px] py-[2px] rounded-full">Μιλάμε όλοι</span>
                     <span class="text-zinc-400 font-condensed text-[12px] leading-[14px] truncate">${sources.length} πηγές · ${sources.map(escapeHtml).join(', ')}</span>
                 </div>
                 <h2 class="text-white group-hover:text-[#f2d06f] font-condensed font-bold text-[16px] leading-[20px] md:text-[21px] md:leading-[26px] line-clamp-2 transition-colors">${a.title}</h2>

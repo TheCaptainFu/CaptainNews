@@ -6,7 +6,7 @@
 // On iPhone, web push only exists for sites added to the home screen (iOS 16.4+),
 // so elsewhere in Safari the button simply stays hidden.
 
-import { WORKER_URL, VAPID_PUBLIC_KEY } from './config.js?v=93';
+import { WORKER_URL, VAPID_PUBLIC_KEY } from './config.js?v=94';
 
 const keyBytes = s => {
     const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/'));

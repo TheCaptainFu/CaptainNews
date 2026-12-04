@@ -1,13 +1,13 @@
 // ─── Imports ───────────────────────────────────────────────────────────────────
 
-import { WORKER_URL, IS_LOCAL, categoryOrder } from './config.js?v=93';
-import { buildSection, buildTopStory } from './templates.js?v=93';
-import { strikesBoardHtml } from './strikes.js?v=93';
-import { initStrikePush } from './push.js?v=93';
-import { initSearch } from './search.js?v=93';
-import { escapeHtml, safeUrl } from './utils.js?v=93';
-import { dedupeNews } from './dedupe.js?v=93';
-import { initScores } from './scores.js?v=93';
+import { WORKER_URL, IS_LOCAL, categoryOrder } from './config.js?v=94';
+import { buildSection, buildTopStory } from './templates.js?v=94';
+import { strikesBoardHtml } from './strikes.js?v=94';
+import { initStrikePush } from './push.js?v=94';
+import { initSearch } from './search.js?v=94';
+import { escapeHtml, safeUrl } from './utils.js?v=94';
+import { dedupeNews } from './dedupe.js?v=94';
+import { initScores } from './scores.js?v=94';
 
 // ─── News loader ───────────────────────────────────────────────────────────────
 
@@ -106,7 +106,7 @@ function setupFilterLogic() {
             p.classList.toggle('active', p.getAttribute('data-category') === selected)
         );
 
-        // Θέμα της ημέρας belongs to the full homepage, not to a single-category view
+        // «Μιλάμε όλοι» belongs to the full homepage, not to a single-category view
         document.getElementById('top-story')?.toggleAttribute('hidden', selected !== 'all');
         document.getElementById('strikes-board')?.toggleAttribute('hidden', !['all', 'strikes'].includes(selected));
 

@@ -798,6 +798,20 @@ export default {
             });
         }
 
+        // Manual test: queues a test notification; the next /push call (cron or by hand) sends it.
+        if (path === "/push-test" && authorized) {
+            if (!env.VAPID_PRIVATE_JWK) return json({ status: "disabled", hint: "VAPID_PRIVATE_JWK is not set" });
+            const note = {
+                id: Date.now(),
+                title: "🧪 Δοκιμή · CaptainNews",
+                body: "Αν βλέπεις αυτό, οι ειδοποιήσεις για απεργίες δουλεύουν!",
+                url: "/apergies"
+            };
+            await env.NEWS_KV.put("push_latest", JSON.stringify(note));
+            await env.NEWS_KV.put("push_pending", JSON.stringify({ id: note.id, cursor: null }));
+            return json({ status: "queued", next: "Open /push?token=… now, or wait up to 5 minutes for the cron." });
+        }
+
         // Called by its own cron (e.g. every 5 minutes): sends the queued push, one batch per call.
         if (path === "/push" && authorized) {
             try { return json(await sendPushBatch(env)); }
