@@ -43,5 +43,18 @@ if (endIdx === -1) throw new Error('worker.js: could not find end of categories 
 
 worker = worker.slice(0, startIdx) + buildCategoriesBlock() + worker.slice(endIdx + 3);
 
+// js/strikes.js is an ES module shared with the site; the Quick Edit worker is one
+// plain file, so its code is pasted in between the markers with `export` removed.
+const BEGIN = '// BEGIN strikes.js';
+const END   = '// END strikes.js';
+const from = worker.indexOf(BEGIN);
+const to   = worker.indexOf(END);
+if (from === -1 || to === -1 || to < from) throw new Error('worker.js: strikes.js markers not found');
+const strikesSrc = fs.readFileSync(path.join(ROOT, 'js', 'strikes.js'), 'utf8')
+    .replace(/^export (?=const |function |async function )/gm, '')
+    .trim();
+if (/^\s*(?:import|export)\b/m.test(strikesSrc)) throw new Error('js/strikes.js: imports/exports left that the worker cannot inline');
+worker = worker.slice(0, from) + BEGIN + '\n' + strikesSrc + '\n' + worker.slice(to);
+
 fs.writeFileSync(workerPath, worker, 'utf8');
-console.log('built: worker.js (categories block synced from categories.json)');
+console.log('built: worker.js (categories from categories.json, strikes parser from js/strikes.js)');

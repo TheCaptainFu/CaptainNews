@@ -11,12 +11,16 @@
 //   - the public Worker URL as fallback (costs one extra Worker request)
 
 import categoriesConfig from '../categories.json';
+import { strikesBoardHtml, strikesSeo } from '../js/strikes.js';
+import { dedupeNews } from '../js/dedupe.js';
 
 const WORKER_URL   = 'https://captainnews-worker.g-gsmks.workers.dev';
 const HOME_PER_CAT = 10;
 
+// "/apergies" (no trailing slash: the pages are apergies.html etc.)
+const cleanPath = p => p.replace(/(?:\/index)?\.html$/, '').replace(/\/+$/, '') || '/';
 const pathToCategory = Object.fromEntries(
-    Object.entries(categoriesConfig).map(([key, cfg]) => [cfg.path, key])
+    Object.entries(categoriesConfig).map(([key, cfg]) => [cleanPath(cfg.path), key])
 );
 
 const escapeHtml = s => String(s ?? '')
@@ -79,19 +83,39 @@ export async function onRequest(context) {
         return response;
     }
 
-    const path = new URL(request.url).pathname.replace(/index\.html$/, '');
-    const categoryKey = pathToCategory[path.endsWith('/') ? path : path + '/'] || null;
+    const categoryKey = pathToCategory[cleanPath(new URL(request.url).pathname)] || null;
 
     const embedded = `<script id="news-data" type="application/json">${raw.replace(/</g, '\\u003c')}</script>`;
 
-    const rewritten = new HTMLRewriter()
+    let rewriter = new HTMLRewriter()
         .on('main#main-content-wrapper', {
             element(el) { el.append(headlinesHtml(data, categoryKey), { html: true }); },
         })
         .on('script[src*="/js/main.js"], script[src^="js/main.js"]', {
             element(el) { el.before(embedded, { html: true }); },
-        })
-        .transform(response);
+        });
+
+    // /apergies: the "today / tomorrow" board is in the HTML itself (Google reads it,
+    // and there's no flash before main.js draws the same board), and the title carries
+    // today's date, which is what people search for ("απεργίες σήμερα").
+    if (categoryKey === 'strikes' && data.strikes?.length) {
+        const strikes = dedupeNews({ strikes: data.strikes }).strikes;
+        const seo = strikesSeo(strikes);
+        const setContent = el => el.setAttribute('content', seo.description);
+        const setTitle   = el => el.setAttribute('content', seo.title);
+        rewriter = rewriter
+            .on('main#main-content-wrapper', {
+                element(el) { el.prepend(strikesBoardHtml(strikes), { html: true }); },
+            })
+            .on('title', { element(el) { el.setInnerContent(seo.title); } })
+            .on('meta[name="description"]', { element: setContent })
+            .on('meta[property="og:description"]', { element: setContent })
+            .on('meta[name="twitter:description"]', { element: setContent })
+            .on('meta[property="og:title"]', { element: setTitle })
+            .on('meta[name="twitter:title"]', { element: setTitle });
+    }
+
+    const rewritten = rewriter.transform(response);
 
     const headers = new Headers(rewritten.headers);
     headers.set('Cache-Control', 'no-cache, must-revalidate');

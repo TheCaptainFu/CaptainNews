@@ -4,6 +4,10 @@ export const WORKER_URL            = 'https://captainnews-worker.g-gsmks.workers
 export const IS_LOCAL              = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 export const INITIAL_VISIBLE_COUNT = 7;
 
+// Web push (strike alerts): public half of the VAPID key pair. The private half
+// is the Worker secret VAPID_PRIVATE_JWK. Empty string = no notification button.
+export const VAPID_PUBLIC_KEY      = 'BNry3CQbJng1f1rCiXNLdPLtxxI9V8aB0msbLIzpXZUrF4uwvZhHcyAQVKY3GRcZlq0MrpEAA550eVGDiAknpeU';
+
 // ─── Section display order ─────────────────────────────────────────────────────
 
 export const categoryOrder = [

@@ -25,6 +25,8 @@ const categories = Object.fromEntries(
 );
 
 const MAX_PER_CAT    = 30;
+// Same as worker.js: strikes keep more so next week's announcements survive.
+const CAT_LIMITS     = { strikes: 60 };
 const MAX_PER_SOURCE = 15;
 
 function extractImage(item) {
@@ -84,7 +86,7 @@ async function fetchCategory(catKey, sources) {
     let all = results.flatMap(r => r.status === 'fulfilled' ? r.value : []);
     all.sort((a, b) => new Date(b.date) - new Date(a.date));
     const seen = new Set();
-    return all.filter(a => !seen.has(a.link) && seen.add(a.link)).slice(0, MAX_PER_CAT);
+    return all.filter(a => !seen.has(a.link) && seen.add(a.link)).slice(0, CAT_LIMITS[catKey] || MAX_PER_CAT);
 }
 
 async function main() {

@@ -19,6 +19,10 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
 const categoriesConfig = JSON.parse(fs.readFileSync(path.join(ROOT, 'categories.json'), 'utf8'));
+
+// "/apergies" → apergies.html. Cloudflare Pages serves it at /apergies (no trailing
+// slash) and redirects /apergies/ and /apergies.html there.
+const pageFile = cfg => `${cfg.path.replace(/^\/|\/$/g, '')}.html`;
 const CATEGORY_KEYS = Object.keys(categoriesConfig);
 
 // js/config.js is a browser ES module (references `window`), so it can't be
@@ -58,8 +62,8 @@ for (const [key, cfg] of Object.entries(categoriesConfig)) {
 // inside #main-content-wrapper (null skips it — policy/contact show no feed).
 const EXTRA_PAGES = [
     { file: 'index.html',         navKey: 'home',   bodyCategory: null, h1Text: 'CaptainNews.gr — Ειδήσεις σε πραγματικό χρόνο από Ελλάδα και τον κόσμο', skeletonKeys: CATEGORY_KEYS, home: true },
-    { file: 'policy/index.html',  navKey: 'policy',  bodyCategory: null, h1Text: null, skeletonKeys: null },
-    { file: 'contact/index.html', navKey: 'contact', bodyCategory: null, h1Text: null, skeletonKeys: null },
+    { file: 'policy.html',        navKey: 'policy',  bodyCategory: null, h1Text: null, skeletonKeys: null },
+    { file: 'contact.html',       navKey: 'contact', bodyCategory: null, h1Text: null, skeletonKeys: null },
 ];
 
 function navClass(active) {
@@ -336,7 +340,7 @@ function applyMainContent(html, h1Text, skeletonKeys, isHome = false) {
 
 function scaffoldPage(key) {
     const cfg = categoriesConfig[key];
-    const filePath = path.join(ROOT, cfg.path.slice(1), 'index.html');
+    const filePath = path.join(ROOT, pageFile(cfg));
     if (fs.existsSync(filePath)) return false;
 
     fs.mkdirSync(path.dirname(filePath), { recursive: true });
@@ -348,10 +352,10 @@ function scaffoldPage(key) {
         .replace('{{HEADER}}', buildHeader(key, key))
         .replace('{{FOOTER}}', buildFooter().trimEnd());
     html = applyBodyCategory(html, key);
-    html = applyMainContent(html, cfg.displayName, [key]);
+    html = applyMainContent(html, cfg.h1 || cfg.displayName, [key]);
 
     fs.writeFileSync(filePath, html, 'utf8');
-    console.log(`scaffolded new page: ${cfg.path.slice(1)}index.html  ← edit its <meta name="description"> and add an accent in js/config.js`);
+    console.log(`scaffolded new page: ${pageFile(cfg)}  ← edit its <meta name="description"> and add an accent in js/config.js`);
     return true;
 }
 
@@ -381,7 +385,7 @@ for (const key of CATEGORY_KEYS) {
     const cfg = categoriesConfig[key];
     const isNew = scaffoldPage(key);
     if (!isNew) {
-        buildExistingPage({ file: path.join(cfg.path.slice(1), 'index.html'), navKey: key, bodyCategory: key, h1Text: cfg.displayName, skeletonKeys: [key] });
+        buildExistingPage({ file: pageFile(cfg), navKey: key, bodyCategory: key, h1Text: cfg.h1 || cfg.displayName, skeletonKeys: [key] });
     }
 }
 

@@ -3,7 +3,7 @@
         "displayName": "ΕΛΛΑΔΑ ΕΠΙΚΑΙΡΟΤΗΤΑ",
         "navLabel": "ΕΛΛΑΔΑ",
         "navIcon": "fa-flag",
-        "path": "/greece/",
+        "path": "/greece",
         "feeds": [
             { "name": "Protothema", "url": "https://www.protothema.gr/rss/", "homepage": "https://www.protothema.gr" },
             { "name": "Ertnews",    "url": "https://www.ertnews.gr/feed/", "homepage": "https://www.ertnews.gr" },
@@ -16,7 +16,7 @@
         "displayName": "ΠΟΛΙΤΙΚΑ ΕΛΛΑΔΑ",
         "navLabel": "ΠΟΛΙΤΙΚΑ",
         "navIcon": "fa-landmark",
-        "path": "/politics/",
+        "path": "/politics",
         "feeds": [
             { "name": "Protothema", "url": "https://www.protothema.gr/politics/rss/", "homepage": "https://www.protothema.gr" },
             { "name": "Newsit",     "url": "https://www.newsit.gr/category/politikh/feed/", "homepage": "https://www.newsit.gr" },
@@ -27,7 +27,7 @@
         "displayName": "ΠΑΓΚΟΣΜΙΑ ΠΟΛΙΤΙΚΗ",
         "navLabel": "ΠΑΓΚΟΣΜΙΑ",
         "navIcon": "fa-earth-europe",
-        "path": "/world/",
+        "path": "/world",
         "feeds": [
             { "name": "BBC World",   "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "homepage": "https://www.bbc.com/news/world" },
             { "name": "In.gr World", "url": "https://www.in.gr/world/feed/", "homepage": "https://www.in.gr" },
@@ -40,7 +40,7 @@
         "displayName": "ΑΘΛΗΤΙΚΑ",
         "navLabel": "ΑΘΛΗΤΙΚΑ",
         "navIcon": "fa-futbol",
-        "path": "/sports/",
+        "path": "/sports",
         "feeds": [
             { "name": "Newsbeast", "url": "https://www.newsbeast.gr/sports/feed", "homepage": "https://www.newsbeast.gr" },
             { "name": "Newsit",    "url": "https://www.newsit.gr/category/athlitika/feed/", "homepage": "https://www.newsit.gr" },
@@ -51,7 +51,7 @@
         "displayName": "ΤΕΧΝΟΛΟΓΙΑ",
         "navLabel": "ΤΕΧΝΟΛΟΓΙΑ",
         "navIcon": "fa-microchip",
-        "path": "/technology/",
+        "path": "/technology",
         "feeds": [
             { "name": "Techgear",    "url": "https://www.techgear.gr/feed/", "homepage": "https://www.techgear.gr" },
             { "name": "Techblog",    "url": "https://techblog.gr/feed/", "homepage": "https://techblog.gr" },
@@ -63,7 +63,7 @@
         "displayName": "ΜΟΥΣΙΚΗ",
         "navLabel": "ΜΟΥΣΙΚΗ",
         "navIcon": "fa-music",
-        "path": "/music/",
+        "path": "/music",
         "feeds": [
             { "name": "Mad TV",    "url": "https://mad.tv/feed/", "homepage": "https://mad.tv" },
             { "name": "Popaganda", "url": "https://popaganda.gr/category/music/feed", "homepage": "https://popaganda.gr/category/art/music/" },
@@ -74,7 +74,7 @@
         "displayName": "GOSSIP",
         "navLabel": "GOSSIP",
         "navIcon": "fa-champagne-glasses",
-        "path": "/gossip/",
+        "path": "/gossip",
         "isNew": false,
         "feeds": [
             { "name": "Newsbeast", "url": "https://www.newsbeast.gr/lifestyle/feed", "homepage": "https://www.newsbeast.gr" },
@@ -85,7 +85,7 @@
         "displayName": "GAMING",
         "navLabel": "GAMING",
         "navIcon": "fa-gamepad",
-        "path": "/gaming/",
+        "path": "/gaming",
         "isNew": false,
         "feeds": [
             { "name": "Unboxholics", "url": "https://unboxholics.com/feed", "homepage": "https://unboxholics.com" },
@@ -98,7 +98,7 @@
         "displayName": "CINE",
         "navLabel": "CINE",
         "navIcon": "fa-film",
-        "path": "/cinema/",
+        "path": "/cinema",
         "isNew": false,
         "feeds": [
             { "name": "FreeCinema",  "url": "https://freecinema.gr/feed/", "homepage": "https://freecinema.gr" },
@@ -111,7 +111,8 @@
         "displayName": "ΑΠΕΡΓΙΕΣ",
         "navLabel": "ΑΠΕΡΓΙΕΣ",
         "navIcon": "fa-bullhorn",
-        "path": "/apergies/",
+        "path": "/apergies",
+        "h1": "Απεργίες σήμερα και στάσεις εργασίας",
         "isNew": true,
         "description": "Απεργίες σήμερα και στάσεις εργασίας σε ΜΜΜ, πλοία, αεροδρόμια και δημόσιο. Όλες οι κινητοποιήσεις σε πραγματικό χρόνο από τις κορυφαίες ελληνικές πηγές.",
         "feeds": [

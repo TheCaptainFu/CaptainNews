@@ -1,7 +1,7 @@
 // ─── Imports ───────────────────────────────────────────────────────────────────
 
-import { categoryDisplayNames, categoryAccents, sourceUrls, INITIAL_VISIBLE_COUNT } from './config.js?v=88';
-import { stripHtml, timeAgo, escapeHtml, safeUrl } from './utils.js?v=88';
+import { categoryDisplayNames, categoryAccents, sourceUrls, INITIAL_VISIBLE_COUNT } from './config.js?v=92';
+import { stripHtml, timeAgo, escapeHtml, safeUrl } from './utils.js?v=92';
 
 // ─── Public API ────────────────────────────────────────────────────────────────
 
@@ -85,6 +85,57 @@ export function buildSection(categoryKey, rawArticles) {
     section.innerHTML = content;
 
     return section;
+}
+
+// ─── Θέμα της ημέρας (homepage) ────────────────────────────────────────────────
+// The story the most sources wrote about in the last 24 hours, from the merged
+// groups of js/dedupe.js. With ~30 articles per category a story rarely reaches
+// more than 2 sources, so 2 is enough; on equal sources, hard news beats
+// entertainment, then the newer story wins.
+
+const TOP_STORY_MIN_SOURCES = 2;
+const TOP_STORY_MAX_AGE_H   = 24;
+const TOP_STORY_CATEGORIES  = ['politics_greece', 'greece_news', 'world_politics', 'sports', 'technology'];
+
+export function buildTopStory(data, now = Date.now()) {
+    let best = null, bestScore = null;
+    for (const [cat, list] of Object.entries(data || {})) {
+        const rank = TOP_STORY_CATEGORIES.indexOf(cat);
+        if (rank === -1) continue;                     // strikes have their own board; no gossip as "the" story
+        for (const a of list || []) {
+            const sources = (a.related?.length || 0) + 1;
+            if (sources < TOP_STORY_MIN_SOURCES) continue;
+            if (!(now - new Date(a.date) <= TOP_STORY_MAX_AGE_H * 36e5)) continue;
+            const score = [sources, -rank, new Date(a.date).getTime()];
+            if (!bestScore || score[0] > bestScore[0] || (score[0] === bestScore[0] &&
+                (score[1] > bestScore[1] || (score[1] === bestScore[1] && score[2] > bestScore[2])))) {
+                best = a; bestScore = score;
+            }
+        }
+    }
+    if (!best) return null;
+
+    const a = toSafeArticle(best);
+    const sources = [...new Set([best.source, ...best.related.map(r => r.source)])].filter(Boolean);
+    const el = document.createElement('div');
+    el.id = 'top-story';
+    el.className = 'gg-container pt-[16px] pb-[18px]';
+    // One link around the whole card; the sources are plain text (no nested buttons).
+    el.innerHTML = `
+        <a href="${a.link}" target="_blank" rel="noopener noreferrer"
+           class="group flex items-center gap-[14px] md:gap-[18px] rounded-[12px] bg-zinc-900 border border-zinc-800 hover:border-[#f2d06f]/50 p-[10px] md:p-[12px] md:pr-[20px] transition-colors">
+            ${a.image ? `<img src="${a.image}" alt="" loading="lazy" decoding="async"
+                 class="shrink-0 w-[84px] h-[64px] md:w-[132px] md:h-[78px] rounded-[8px] object-cover bg-zinc-800">` : ''}
+            <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-x-[10px] gap-y-[4px] mb-[6px]">
+                    <span class="bg-[#f2d06f] text-black font-condensed font-bold text-[10px] leading-[14px] uppercase tracking-widest px-[8px] py-[2px] rounded-full">Θέμα της ημέρας</span>
+                    <span class="text-zinc-400 font-condensed text-[12px] leading-[14px] truncate">${sources.length} πηγές · ${sources.map(escapeHtml).join(', ')}</span>
+                </div>
+                <h2 class="text-white group-hover:text-[#f2d06f] font-condensed font-bold text-[16px] leading-[20px] md:text-[21px] md:leading-[26px] line-clamp-2 transition-colors">${a.title}</h2>
+            </div>
+            <span aria-hidden="true" class="hidden md:block shrink-0 text-zinc-500 group-hover:text-[#f2d06f] group-hover:translate-x-[3px] text-[22px] transition-all">→</span>
+        </a>`;
+    return el;
 }
 
 // ─── Section header ────────────────────────────────────────────────────────────
@@ -210,7 +261,12 @@ function timelineLayout(articles, categoryKey, accent, accentColor) {
         return header + g.items.map(([a, i]) => timelineItem(a, accent, accentColor, line, hiddenCls(i))).join('');
     }).join('');
 
-    return `<div class="gg-container pt-[6px]"><div class="max-w-[900px]">${html}</div></div>`;
+    // Right-hand slot next to the timeline (desktop), filled by main.js: on
+    // /apergies it holds the strikes board. On small screens it moves above the list.
+    return `<div class="gg-container pt-[6px] flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-[40px] lg:items-start">
+                <div class="min-w-0 max-w-[900px]">${html}</div>
+                <div id="timeline-side-${categoryKey}" class="order-first lg:order-none empty:hidden"></div>
+            </div>`;
 }
 
 function timelineItem(article, accent, accentColor, line, hiddenClass) {

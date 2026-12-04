@@ -1,11 +1,13 @@
 // ─── Imports ───────────────────────────────────────────────────────────────────
 
-import { WORKER_URL, IS_LOCAL, categoryOrder } from './config.js?v=88';
-import { buildSection } from './templates.js?v=88';
-import { initSearch } from './search.js?v=88';
-import { escapeHtml, safeUrl } from './utils.js?v=88';
-import { dedupeNews } from './dedupe.js?v=88';
-import { initScores } from './scores.js?v=88';
+import { WORKER_URL, IS_LOCAL, categoryOrder } from './config.js?v=92';
+import { buildSection, buildTopStory } from './templates.js?v=92';
+import { strikesBoardHtml } from './strikes.js?v=92';
+import { initStrikePush } from './push.js?v=92';
+import { initSearch } from './search.js?v=92';
+import { escapeHtml, safeUrl } from './utils.js?v=92';
+import { dedupeNews } from './dedupe.js?v=92';
+import { initScores } from './scores.js?v=92';
 
 // ─── News loader ───────────────────────────────────────────────────────────────
 
@@ -42,6 +44,18 @@ async function loadNews() {
 
         for (const categoryKey of orderedKeys) {
             mainWrapper.appendChild(buildSection(categoryKey, data[categoryKey]));
+        }
+
+        const page = document.body.dataset.category;
+        if (!page) {
+            const top = buildTopStory(data);
+            if (top) mainWrapper.prepend(top);
+        }
+        if (page === 'strikes') {
+            const slot = document.getElementById('timeline-side-strikes');
+            if (slot) slot.innerHTML = strikesBoardHtml(data.strikes || [], new Date(), 'side');
+            else mainWrapper.insertAdjacentHTML('afterbegin', strikesBoardHtml(data.strikes || []));
+            initStrikePush().catch(e => console.error('push:', e));
         }
 
         setupFilterLogic();
@@ -92,6 +106,10 @@ function setupFilterLogic() {
             p.classList.toggle('active', p.getAttribute('data-category') === selected)
         );
 
+        // Θέμα της ημέρας belongs to the full homepage, not to a single-category view
+        document.getElementById('top-story')?.toggleAttribute('hidden', selected !== 'all');
+        document.getElementById('strikes-board')?.toggleAttribute('hidden', !['all', 'strikes'].includes(selected));
+
         const allSections = document.querySelectorAll('.category-group');
         allSections.forEach(section => {
             const visible = selected === 'all' || section.getAttribute('data-category') === selected;
@@ -105,13 +123,9 @@ function setupFilterLogic() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    pills.forEach(pill =>
-        pill.addEventListener('click', e => {
-            e.preventDefault();
-            applyFilter(pill.getAttribute('data-category'));
-        })
-    );
-
+    // The pills are plain links to the category pages (same as the side menu), so
+    // a category looks the same whichever way you get there, e.g. /apergies with
+    // its strikes board. Here we only show the current page's section.
     applyFilter(document.body.dataset.category || 'all');
 }
 

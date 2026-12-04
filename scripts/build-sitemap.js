@@ -20,8 +20,8 @@ const urls = [
         changefreq: 'hourly',
         priority: '0.9'
     })),
-    { loc: 'https://captainnews.gr/contact/', changefreq: 'monthly', priority: '0.5' },
-    { loc: 'https://captainnews.gr/policy/',  changefreq: 'monthly', priority: '0.5' },
+    { loc: 'https://captainnews.gr/contact', changefreq: 'monthly', priority: '0.5' },
+    { loc: 'https://captainnews.gr/policy',  changefreq: 'monthly', priority: '0.5' },
 ];
 
 const body = urls.map(u => `    <url>

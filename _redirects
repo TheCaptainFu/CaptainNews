@@ -6,7 +6,6 @@
 /worker.js           /  301
 /update-news.js      /  301
 /categories.json     /  301
-/js/update_news.js   /  301
 /_headers            /  301
 /_routes.json        /  301
 /.gitignore          /  301
@@ -14,3 +13,4 @@
 /scripts/*           /  301
 /partials/*          /  301
 /functions/*         /  301
+/.git*               /  301

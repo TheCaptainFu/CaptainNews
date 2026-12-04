@@ -24,3 +24,6 @@ Thumbs.db
 
 # Wrangler local dev state
 .wrangler/
+
+# Stray git backups must never be committed: the repo is the public Pages output
+.git.*/
