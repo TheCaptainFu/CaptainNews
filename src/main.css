@@ -16,7 +16,7 @@
    Variable fonts: one file per subset covers every weight. */
 @font-face {
     font-family: "Roboto";
-    src: url("/fonts/roboto-greek-ext.woff2") format("woff2");
+    src: url("/fonts/roboto-greek-ext.woff2?v=1") format("woff2");
     font-weight: 400 700;
     font-style: normal;
     font-display: swap;
@@ -24,7 +24,7 @@
 }
 @font-face {
     font-family: "Roboto";
-    src: url("/fonts/roboto-greek.woff2") format("woff2");
+    src: url("/fonts/roboto-greek.woff2?v=1") format("woff2");
     font-weight: 400 700;
     font-style: normal;
     font-display: swap;
@@ -32,7 +32,7 @@
 }
 @font-face {
     font-family: "Roboto";
-    src: url("/fonts/roboto-latin-ext.woff2") format("woff2");
+    src: url("/fonts/roboto-latin-ext.woff2?v=1") format("woff2");
     font-weight: 400 700;
     font-style: normal;
     font-display: swap;
@@ -40,7 +40,7 @@
 }
 @font-face {
     font-family: "Roboto";
-    src: url("/fonts/roboto-latin.woff2") format("woff2");
+    src: url("/fonts/roboto-latin.woff2?v=1") format("woff2");
     font-weight: 400 700;
     font-style: normal;
     font-display: swap;
@@ -48,7 +48,7 @@
 }
 @font-face {
     font-family: "Roboto Condensed";
-    src: url("/fonts/roboto-condensed-greek-ext.woff2") format("woff2");
+    src: url("/fonts/roboto-condensed-greek-ext.woff2?v=1") format("woff2");
     font-weight: 400 900;
     font-style: normal;
     font-display: swap;
@@ -56,7 +56,7 @@
 }
 @font-face {
     font-family: "Roboto Condensed";
-    src: url("/fonts/roboto-condensed-greek.woff2") format("woff2");
+    src: url("/fonts/roboto-condensed-greek.woff2?v=1") format("woff2");
     font-weight: 400 900;
     font-style: normal;
     font-display: swap;
@@ -64,7 +64,7 @@
 }
 @font-face {
     font-family: "Roboto Condensed";
-    src: url("/fonts/roboto-condensed-latin-ext.woff2") format("woff2");
+    src: url("/fonts/roboto-condensed-latin-ext.woff2?v=1") format("woff2");
     font-weight: 400 900;
     font-style: normal;
     font-display: swap;
@@ -72,7 +72,7 @@
 }
 @font-face {
     font-family: "Roboto Condensed";
-    src: url("/fonts/roboto-condensed-latin.woff2") format("woff2");
+    src: url("/fonts/roboto-condensed-latin.woff2?v=1") format("woff2");
     font-weight: 400 900;
     font-style: normal;
     font-display: swap;

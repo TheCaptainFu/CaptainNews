@@ -1,13 +1,13 @@
 // ─── Imports ───────────────────────────────────────────────────────────────────
 
-import { WORKER_URL, IS_LOCAL, categoryOrder } from './config.js?v=92';
-import { buildSection, buildTopStory } from './templates.js?v=92';
-import { strikesBoardHtml } from './strikes.js?v=92';
-import { initStrikePush } from './push.js?v=92';
-import { initSearch } from './search.js?v=92';
-import { escapeHtml, safeUrl } from './utils.js?v=92';
-import { dedupeNews } from './dedupe.js?v=92';
-import { initScores } from './scores.js?v=92';
+import { WORKER_URL, IS_LOCAL, categoryOrder } from './config.js?v=93';
+import { buildSection, buildTopStory } from './templates.js?v=93';
+import { strikesBoardHtml } from './strikes.js?v=93';
+import { initStrikePush } from './push.js?v=93';
+import { initSearch } from './search.js?v=93';
+import { escapeHtml, safeUrl } from './utils.js?v=93';
+import { dedupeNews } from './dedupe.js?v=93';
+import { initScores } from './scores.js?v=93';
 
 // ─── News loader ───────────────────────────────────────────────────────────────
 
