@@ -1,7 +1,7 @@
 // ─── Imports ───────────────────────────────────────────────────────────────────
 
-import { categoryDisplayNames, categoryAccents, sourceUrls, INITIAL_VISIBLE_COUNT } from './config.js?v=94';
-import { stripHtml, timeAgo, escapeHtml, safeUrl } from './utils.js?v=94';
+import { categoryDisplayNames, categoryAccents, sourceUrls, INITIAL_VISIBLE_COUNT } from './config.js?v=95';
+import { stripHtml, timeAgo, escapeHtml, safeUrl } from './utils.js?v=95';
 
 // ─── Public API ────────────────────────────────────────────────────────────────
 

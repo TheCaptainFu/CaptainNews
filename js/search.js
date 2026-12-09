@@ -1,7 +1,7 @@
 // ─── Header search over the articles already loaded on the page ───────────────
 
-import { categoryDisplayNames } from './config.js?v=94';
-import { timeAgo } from './utils.js?v=94';
+import { categoryDisplayNames } from './config.js?v=95';
+import { timeAgo } from './utils.js?v=95';
 
 const MAX_RESULTS = 30;
 
