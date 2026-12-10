@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/src/output.css?v=68">
+    <link rel="stylesheet" href="/src/output.css?v=69">
     <title>Πολιτική Απορρήτου | CaptainNews.gr</title>
-    <meta name="description" content="Πολιτική απορρήτου του CaptainNews.gr. Πληροφορίες για cookies, Google Analytics και RSS feeds.">
+    <meta name="description" content="Πολιτική απορρήτου του CaptainNews.gr. Ποια δεδομένα επεξεργαζόμαστε, cookies, Google Analytics, ειδοποιήσεις push και τα δικαιώματά σας (GDPR).">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type"        content="website">
     <meta property="og:url"         content="https://captainnews.gr/policy">
     <meta property="og:title"       content="Πολιτική Απορρήτου | CaptainNews.gr">
-    <meta property="og:description" content="Πολιτική απορρήτου του CaptainNews.gr. Πληροφορίες για cookies, Google Analytics και RSS feeds.">
+    <meta property="og:description" content="Πολιτική απορρήτου του CaptainNews.gr. Ποια δεδομένα επεξεργαζόμαστε, cookies, Google Analytics, ειδοποιήσεις push και τα δικαιώματά σας (GDPR).">
     <meta property="og:image"       content="https://captainnews.gr/icons/og-image.png?v=2">
     <meta property="og:image:width"  content="1200">
     <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
     <meta name="twitter:card"        content="summary_large_image">
     <meta name="twitter:url"         content="https://captainnews.gr/policy">
     <meta name="twitter:title"       content="Πολιτική Απορρήτου | CaptainNews.gr">
-    <meta name="twitter:description" content="Πολιτική απορρήτου του CaptainNews.gr. Πληροφορίες για cookies, Google Analytics και RSS feeds.">
+    <meta name="twitter:description" content="Πολιτική απορρήτου του CaptainNews.gr. Ποια δεδομένα επεξεργαζόμαστε, cookies, Google Analytics, ειδοποιήσεις push και τα δικαιώματά σας (GDPR).">
     <meta name="twitter:image"       content="https://captainnews.gr/icons/og-image.png?v=2">
 
     <!-- Favicon & PWA -->
@@ -86,6 +86,11 @@
 
             <div class="flex items-center gap-3">
                 <span id="header-info" class="text-zinc-400 font-condensed font-bold text-[12px] md:text-[13px] tracking-wide whitespace-nowrap tabular-nums"></span>
+                <button id="push-bell" hidden aria-label="Ειδοποιήσεις για απεργίες" title="Ειδοποιήσεις για απεργίες" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false" class="text-zinc-300 hover:text-[#f2d06f] aria-pressed:text-[#f2d06f] aria-pressed:[&_svg]:fill-current cursor-pointer transition-colors p-2 -mr-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-[20px] h-[20px] block" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2a1.5 1.5 0 0 0-1.5 1.5v.6a6.5 6.5 0 0 0-5 6.4V15l-2 2.5V19h17v-1.5l-2-2.5v-4.5a6.5 6.5 0 0 0-5-6.4v-.6A1.5 1.5 0 0 0 12 2zM9.5 20.5a2.5 2.5 0 0 0 5 0z"/>
+                    </svg>
+                </button>
                 <button id="search-btn" aria-label="Αναζήτηση" title="Αναζήτηση" class="text-zinc-300 hover:text-[#f2d06f] cursor-pointer transition-colors p-2 -mr-2">
                     <i class="fa-solid fa-magnifying-glass text-[17px]"></i>
                 </button>
@@ -211,55 +216,135 @@
                 <h1 class="text-[36px] leading-[36px] font-bold text-[#3749bd] font-condensed uppercase whitespace-nowrap">ΠΟΛΙΤΙΚΗ ΑΠΟΡΡΗΤΟΥ</h1>
                 <div class="flex-1 h-[2px] bg-[#3749bd] mb-[6px]"></div>
             </div>
-            <p class="text-main-yellow mb-[20px] mt-[5px]">Τελευταία ενημέρωση: Ιανουάριος 2026</p>
+            <p class="text-main-yellow mb-[20px] mt-[5px]">Τελευταία ενημέρωση: 10 Δεκεμβρίου 2026</p>
 
             <div class="space-y-[20px]">
                 <section class="p-6 bg-[#1a1a1a] rounded-xl border border-zinc-800">
                     <h2 class="text-xl font-bold text-zinc-100 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-chart-line text-blue-400"></i>
-                        Google Analytics
+                        <i class="fa-solid fa-shield-halved text-main-yellow"></i>
+                        Ποιοι είμαστε
                     </h2>
-                    <p class="text-zinc-400 leading-relaxed mb-4">
-                        Το CaptainNews.gr χρησιμοποιεί το <strong class="text-zinc-300">Google Analytics</strong> (gtag.js) για να κατανοήσει πώς οι επισκέπτες χρησιμοποιούν τον ιστότοπο. Αυτό μας βοηθά να βελτιώσουμε την εμπειρία σας και το περιεχόμενο που προσφέρουμε.
-                    </p>
-                    <h3 class="text-lg font-semibold text-zinc-200 mt-4 mb-2">Τι δεδομένα συλλέγονται</h3>
+                    <p class="text-zinc-400 leading-relaxed mb-4">Η παρούσα πολιτική εξηγεί ποια δεδομένα επεξεργάζεται ο ιστότοπος <strong class="text-zinc-300">CaptainNews.gr</strong> (και η εφαρμογή του, όταν τον εγκαθιστάτε στη συσκευή σας), για ποιο σκοπό και ποια δικαιώματα έχετε σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (ΕΕ) 2016/679 («GDPR»).</p>
+                    <h3 class="text-lg font-semibold text-zinc-200 mt-4 mb-2">Υπεύθυνος επεξεργασίας</h3>
                     <ul class="list-disc list-inside text-zinc-400 space-y-2 mb-4">
-                        <li>Πληροφορίες περιήγησης (σελίδες που επισκέπτεστε, χρόνος παραμονής)</li>
-                        <li>Τεχνικά στοιχεία (τύπος προγράμματος περιήγησης, λειτουργικό σύστημα, κατά προσέγγιση τοποθεσία)</li>
-                        <li>Πηγή επισκεπτών (πώς βρήκατε τον ιστότοπο)</li>
+                        <li><strong class="text-zinc-300">Giorgos Giasemakis</strong>, διαχειριστής του CaptainNews.gr</li>
+                        <li>Email: <a href="mailto:info@captainnews.gr" class="text-blue-400 hover:underline">info@captainnews.gr</a></li>
+                        <li>Φόρμα: <a href="/contact" class="text-blue-400 hover:underline">Επικοινωνία</a></li>
                     </ul>
-                    <p class="text-zinc-400 leading-relaxed mb-4">
-                        Τα δεδομένα επεξεργάζονται από την Google σύμφωνα με την <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">Πολιτική Απορρήτου της Google</a>. Δεν συλλέγουμε ονόματα, email ή άλλα προσωπικά στοιχεία ταυτοποίησης μέσω του Analytics.
-                    </p>
-                    <p class="text-zinc-400 leading-relaxed">
-                        Μπορείτε να απενεργοποιήσετε τα cookies του Analytics μέσω των ρυθμίσεων του προγράμματος περιήγησής σας ή χρησιμοποιώντας το <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">Google Analytics Opt-out Browser Add-on</a>.
-                    </p>
+                    <p class="text-zinc-400 leading-relaxed">Δεν χρειάζεται λογαριασμός για να χρησιμοποιήσετε το CaptainNews.gr και <strong class="text-zinc-300">δεν ζητάμε όνομα, email ή τηλέφωνο</strong>. Δεν πουλάμε και δεν ενοικιάζουμε δεδομένα σε κανέναν.</p>
                 </section>
-
+                <section class="p-6 bg-[#1a1a1a] rounded-xl border border-zinc-800">
+                    <h2 class="text-xl font-bold text-zinc-100 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-bell text-main-yellow"></i>
+                        Ειδοποιήσεις για απεργίες (push)
+                    </h2>
+                    <p class="text-zinc-400 leading-relaxed mb-4">Αν το επιλέξετε, σας στέλνουμε ειδοποίηση στη συσκευή σας όταν ανακοινώνεται νέα απεργία ή στάση εργασίας. Οι ειδοποιήσεις ενεργοποιούνται <strong class="text-zinc-300">μόνο αν πατήσετε «Ενεργοποίηση»</strong> και επιτρέψετε τις ειδοποιήσεις στη συσκευή σας.</p>
+                    <h3 class="text-lg font-semibold text-zinc-200 mt-4 mb-2">Τι αποθηκεύουμε</h3>
+                    <ul class="list-disc list-inside text-zinc-400 space-y-2 mb-4">
+                        <li>Τη <strong class="text-zinc-300">διεύθυνση συνδρομής push</strong> (endpoint) που δημιουργεί ο browser σας: μια τυχαία, ανώνυμη διεύθυνση της υπηρεσίας ειδοποιήσεων του browser. Δεν περιέχει όνομα, email ή τηλέφωνο και δεν συνδέεται με άλλα στοιχεία σας.</li>
+                        <li>Δεν αποθηκεύουμε ποιες ειδοποιήσεις ανοίξατε ούτε το ιστορικό περιήγησής σας.</li>
+                    </ul>
+                    <h3 class="text-lg font-semibold text-zinc-200 mt-4 mb-2">Πού και για πόσο</h3>
+                    <ul class="list-disc list-inside text-zinc-400 space-y-2 mb-4">
+                        <li>Η διεύθυνση αποθηκεύεται στους διακομιστές της <strong class="text-zinc-300">Cloudflare</strong> (υπηρεσία Workers KV) μόνο για να σας στέλνουμε τις ειδοποιήσεις.</li>
+                        <li>Διαγράφεται αμέσως μόλις απενεργοποιήσετε τις ειδοποιήσεις, και αυτόματα όταν η υπηρεσία ειδοποιήσεων μας ενημερώσει ότι δεν ισχύει πλέον (π.χ. αν απεγκαταστήσετε την εφαρμογή ή αφαιρέσετε την άδεια).</li>
+                        <li>Η παράδοση γίνεται μέσω της υπηρεσίας push του browser σας: <strong class="text-zinc-300">Google</strong> (Chrome, Android), <strong class="text-zinc-300">Apple</strong> (Safari, iPhone/iPad), <strong class="text-zinc-300">Mozilla</strong> (Firefox) ή <strong class="text-zinc-300">Microsoft</strong> (Edge). Το κείμενο της ειδοποίησης δεν περνά από αυτές: η συσκευή σας το ζητά απευθείας από εμάς τη στιγμή που φτάνει η ειδοποίηση.</li>
+                    </ul>
+                    <h3 class="text-lg font-semibold text-zinc-200 mt-4 mb-2">Πώς τις απενεργοποιείτε</h3>
+                    <ul class="list-disc list-inside text-zinc-400 space-y-2 mb-4">
+                        <li>Πατήστε το <strong class="text-zinc-300">καμπανάκι</strong> επάνω δεξιά (κίτρινο = ενεργές) και επιλέξτε «Απενεργοποίηση», ή το αντίστοιχο κουμπί στη σελίδα <a href="/apergies" class="text-blue-400 hover:underline">Απεργίες</a>.</li>
+                        <li>Ή αφαιρέστε την άδεια ειδοποιήσεων για το captainnews.gr από τις ρυθμίσεις του browser ή της συσκευής σας.</li>
+                    </ul>
+                    <p class="text-zinc-400 leading-relaxed"><strong class="text-zinc-300">Νομική βάση:</strong> η συγκατάθεσή σας (άρθρο 6 παρ. 1 στοιχ. α GDPR), την οποία μπορείτε να ανακαλέσετε οποιαδήποτε στιγμή.</p>
+                </section>
+                <section class="p-6 bg-[#1a1a1a] rounded-xl border border-zinc-800">
+                    <h2 class="text-xl font-bold text-zinc-100 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-blue-400"></i>
+                        Cookies και Google Analytics
+                    </h2>
+                    <p class="text-zinc-400 leading-relaxed mb-4">Στην πρώτη σας επίσκεψη σας ρωτάμε αν δέχεστε cookies στατιστικών. Το <strong class="text-zinc-300">Google Analytics</strong> (Google Ireland Ltd) φορτώνει <strong class="text-zinc-300">μόνο αν πατήσετε «Αποδοχή»</strong>. Αν πατήσετε «Απόρριψη», δεν φορτώνει καθόλου.</p>
+                    <h3 class="text-lg font-semibold text-zinc-200 mt-4 mb-2">Τι συλλέγει το Analytics</h3>
+                    <ul class="list-disc list-inside text-zinc-400 space-y-2 mb-4">
+                        <li>Σελίδες που επισκέπτεστε και χρόνο παραμονής</li>
+                        <li>Τεχνικά στοιχεία (τύπος browser, λειτουργικό σύστημα, συσκευή, κατά προσέγγιση τοποθεσία σε επίπεδο πόλης/χώρας)</li>
+                        <li>Πώς φτάσατε στον ιστότοπο (π.χ. από αναζήτηση ή κοινοποίηση)</li>
+                    </ul>
+                    <p class="text-zinc-400 leading-relaxed mb-4">Τα δεδομένα χρησιμοποιούνται συγκεντρωτικά για να καταλάβουμε τι είναι χρήσιμο στους αναγνώστες. Η Google μπορεί να τα επεξεργαστεί και εκτός ΕΕ (ΗΠΑ), με βάση το Πλαίσιο Προστασίας Δεδομένων ΕΕ–ΗΠΑ και τις τυποποιημένες συμβατικές ρήτρες. Δείτε την <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">Πολιτική Απορρήτου της Google</a>.</p>
+                    <h3 class="text-lg font-semibold text-zinc-200 mt-4 mb-2">Ποια cookies χρησιμοποιούνται</h3>
+                    <ul class="list-disc list-inside text-zinc-400 space-y-2 mb-4">
+                        <li><strong class="text-zinc-300">cc_cookie</strong> (απαραίτητο): θυμάται την επιλογή σας για τα cookies, για έως 6 μήνες.</li>
+                        <li><strong class="text-zinc-300">_ga, _ga_*</strong> (στατιστικά, μόνο με συγκατάθεση): cookies του Google Analytics, για έως 2 χρόνια.</li>
+                    </ul>
+                    <p class="text-zinc-400 leading-relaxed mb-4"><strong class="text-zinc-300">Νομική βάση:</strong> η συγκατάθεσή σας (άρθρο 6 παρ. 1 στοιχ. α GDPR). Μπορείτε να αλλάξετε την επιλογή σας οποιαδήποτε στιγμή:</p>
+                    <button type="button" data-cc="c-settings" class="inline-flex items-center gap-2 bg-main-blue hover:bg-[#2c3a99] text-white font-condensed font-bold text-sm px-4 py-2 rounded-lg transition-colors cursor-pointer">Ρυθμίσεις cookies</button>
+                </section>
+                <section class="p-6 bg-[#1a1a1a] rounded-xl border border-zinc-800">
+                    <h2 class="text-xl font-bold text-zinc-100 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-download text-main-yellow"></i>
+                        Τι αποθηκεύεται στη συσκευή σας
+                    </h2>
+                    <p class="text-zinc-400 leading-relaxed mb-4">Για να λειτουργεί ο ιστότοπος, κρατάμε μερικές μικρές ρυθμίσεις <strong class="text-zinc-300">μόνο στη συσκευή σας</strong> (localStorage). Δεν αποστέλλονται πουθενά και τις διαγράφετε καθαρίζοντας τα δεδομένα του ιστότοπου από τον browser:</p>
+                    <ul class="list-disc list-inside text-zinc-400 space-y-2 mb-4">
+                        <li><strong class="text-zinc-300">pushPromptAnswered</strong>: ότι απαντήσατε ήδη στην ερώτηση για ειδοποιήσεις, ώστε να μην την ξαναδείτε</li>
+                        <li><strong class="text-zinc-300">installBannerDismissedAt</strong>: πότε κλείσατε την πρόταση εγκατάστασης, ώστε να μην εμφανίζεται συνέχεια</li>
+                        <li><strong class="text-zinc-300">scoresCompetition</strong>: ποια διοργάνωση διαλέξατε στα αποτελέσματα</li>
+                    </ul>
+                    <p class="text-zinc-400 leading-relaxed">Επίσης, η εφαρμογή (service worker) κρατά αντίγραφο βασικών αρχείων του ιστότοπου (λογότυπο, εικονίδια, σελίδες) για να φορτώνει γρηγορότερα.</p>
+                </section>
+                <section class="p-6 bg-[#1a1a1a] rounded-xl border border-zinc-800">
+                    <h2 class="text-xl font-bold text-zinc-100 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-earth-europe text-[#f38020]"></i>
+                        Φιλοξενία και τρίτες υπηρεσίες
+                    </h2>
+                    <p class="text-zinc-400 leading-relaxed mb-4">Όπως κάθε ιστότοπος, για να σας στείλει τις σελίδες χρειάζεται τη διεύθυνση IP σας. Οι υπηρεσίες που τη λαμβάνουν είναι:</p>
+                    <ul class="list-disc list-inside text-zinc-400 space-y-2 mb-4">
+                        <li><strong class="text-zinc-300">Cloudflare, Inc.</strong>: φιλοξενία, δίκτυο διανομής και προστασία από επιθέσεις. Επεξεργάζεται την IP και τεχνικά στοιχεία της σύνδεσης για ασφάλεια και λειτουργία (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">πολιτική απορρήτου</a>).</li>
+                        <li><strong class="text-zinc-300">jsDelivr</strong>: από εκεί φορτώνει το παράθυρο συναίνεσης για τα cookies.</li>
+                        <li><strong class="text-zinc-300">Open-Meteo</strong>: η θερμοκρασία στο header ζητείται για την Αθήνα. <strong class="text-zinc-300">Δεν χρησιμοποιούμε την τοποθεσία σας.</strong></li>
+                        <li>Οι φωτογραφίες των άρθρων φορτώνουν απευθείας από τους ιστότοπους των εκδοτών.</li>
+                    </ul>
+                    <p class="text-zinc-400 leading-relaxed"><strong class="text-zinc-300">Νομική βάση:</strong> το έννομο συμφέρον μας να λειτουργεί ο ιστότοπος με ασφάλεια (άρθρο 6 παρ. 1 στοιχ. στ GDPR).</p>
+                </section>
+                <section class="p-6 bg-[#1a1a1a] rounded-xl border border-zinc-800">
+                    <h2 class="text-xl font-bold text-zinc-100 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-main-yellow"></i>
+                        Επικοινωνία μαζί μας
+                    </h2>
+                    <p class="text-zinc-400 leading-relaxed">Αν μας στείλετε email, χρησιμοποιούμε το όνομα, τη διεύθυνση email και το περιεχόμενο του μηνύματος μόνο για να σας απαντήσουμε. Το μήνυμα διατηρείται όσο χρειάζεται για να ολοκληρωθεί η επικοινωνία και διαγράφεται αν μας το ζητήσετε.</p>
+                </section>
                 <section class="p-6 bg-[#1a1a1a] rounded-xl border border-zinc-800">
                     <h2 class="text-xl font-bold text-zinc-100 mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-rss text-[#80b059]"></i>
                         RSS Feeds και Συγκέντρωση Ειδήσεων
                     </h2>
-                    <p class="text-zinc-400 leading-relaxed mb-4">
-                        Το CaptainNews.gr <strong class="text-zinc-300">δεν δημιουργεί</strong> τα άρθρα που εμφανίζονται. Χρησιμοποιούμε <strong class="text-zinc-300">RSS Feeds</strong> από τρίτες πηγές για να συγκεντρώνουμε τίτλους, περιλήψεις και συνδέσμους σε πραγματικό χρόνο.
-                    </p>
-                    <h3 class="text-lg font-semibold text-zinc-200 mt-4 mb-2">Τι σημαίνει αυτό για εσάς</h3>
+                    <p class="text-zinc-400 leading-relaxed mb-4">Το CaptainNews.gr <strong class="text-zinc-300">δεν δημιουργεί</strong> τα άρθρα που εμφανίζονται. Χρησιμοποιούμε <strong class="text-zinc-300">RSS Feeds</strong> από τρίτες πηγές για να συγκεντρώνουμε τίτλους, περιλήψεις και συνδέσμους σε πραγματικό χρόνο.</p>
                     <ul class="list-disc list-inside text-zinc-400 space-y-2 mb-4">
-                        <li>Το κείμενο και οι εικόνες ανήκουν στις αρχικές πηγές. Οι σύνδεσμοι «Διαβάστε περισσότερα» οδηγούν απευθείας στον αρχικό εκδότη.</li>
-                        <li>Δεν αποθηκεύουμε ούτε τροποποιούμε το περιεχόμενο των άρθρων· απλά εμφανίζουμε δείγματα και συνδέσμους.</li>
-                        <li>Οι πηγές έχουν τις δικές τους όροι χρήσης και πολιτικές απορρήτου.</li>
+                        <li>Το κείμενο και οι εικόνες ανήκουν στις αρχικές πηγές. Οι σύνδεσμοι οδηγούν απευθείας στον αρχικό εκδότη.</li>
+                        <li>Δεν τροποποιούμε το περιεχόμενο των άρθρων· εμφανίζουμε μόνο τίτλους, σύντομα αποσπάσματα και συνδέσμους.</li>
+                        <li>Όταν ανοίγετε ένα άρθρο, μεταβαίνετε στον ιστότοπο του εκδότη, όπου ισχύουν οι δικοί του όροι και η δική του πολιτική απορρήτου.</li>
                     </ul>
-                    <p class="text-zinc-400 leading-relaxed">
-                        Χρησιμοποιώντας το CaptainNews.gr συμφωνείτε ότι η συγκέντρωση ειδήσεων μέσω RSS γίνεται για ενημερωτικούς σκοπούς και ότι η πνευματική ιδιοκτησία παραμένει στους εκδότες κάθε πηγής.
-                    </p>
+                    <p class="text-zinc-400 leading-relaxed">Η πνευματική ιδιοκτησία του περιεχομένου παραμένει στους εκδότες κάθε πηγής.</p>
                 </section>
-
+                <section class="p-6 bg-[#1a1a1a] rounded-xl border border-zinc-800">
+                    <h2 class="text-xl font-bold text-zinc-100 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-landmark text-main-yellow"></i>
+                        Τα δικαιώματά σας
+                    </h2>
+                    <p class="text-zinc-400 leading-relaxed mb-4">Σύμφωνα με τον GDPR έχετε δικαίωμα:</p>
+                    <ul class="list-disc list-inside text-zinc-400 space-y-2 mb-4">
+                        <li>πρόσβασης στα δεδομένα σας και διόρθωσής τους</li>
+                        <li>διαγραφής τους και περιορισμού της επεξεργασίας</li>
+                        <li>εναντίωσης στην επεξεργασία και φορητότητας των δεδομένων</li>
+                        <li>ανάκλησης της συγκατάθεσής σας οποιαδήποτε στιγμή (για τις ειδοποιήσεις και τα cookies), χωρίς να επηρεάζεται η νομιμότητα της επεξεργασίας πριν από την ανάκληση</li>
+                    </ul>
+                    <p class="text-zinc-400 leading-relaxed mb-4">Για να ασκήσετε τα δικαιώματά σας γράψτε μας στο <a href="mailto:info@captainnews.gr" class="text-blue-400 hover:underline">info@captainnews.gr</a>. Θα απαντήσουμε το αργότερο εντός ενός μηνός. Επειδή οι ειδοποιήσεις είναι ανώνυμες και δεν μπορούμε να σας αναγνωρίσουμε, ο πιο γρήγορος τρόπος να διαγραφεί η συνδρομή σας είναι να τις απενεργοποιήσετε από το καμπανάκι.</p>
+                    <p class="text-zinc-400 leading-relaxed">Έχετε επίσης δικαίωμα να υποβάλετε καταγγελία στην <strong class="text-zinc-300">Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα</strong> (<a href="https://www.dpa.gr" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">www.dpa.gr</a>).</p>
+                </section>
                 <section class="p-6 bg-[#1a1a1a]/50 rounded-xl border border-zinc-800">
-                    <h2 class="text-lg font-bold text-zinc-200 mb-3">Γενικές Δηλώσεις</h2>
-                    <p class="text-zinc-400 leading-relaxed">
-                        Δεν πουλάμε προσωπικά δεδομένα. Οποιαδήποτε αλλαγή σε αυτή την πολιτική θα αναρτάται σε αυτή τη σελίδα. Για ερωτήσεις, μπορείτε να μας <a href="/contact" class="text-blue-400 hover:underline">επικοινωνήσετε</a>.
-                    </p>
+                    <h2 class="text-xl font-bold text-zinc-100 mb-4 flex items-center gap-2">
+                        Αλλαγές στην πολιτική
+                    </h2>
+                    <p class="text-zinc-400 leading-relaxed">Αν αλλάξει ο τρόπος που λειτουργεί ο ιστότοπος, θα ενημερώνουμε αυτή τη σελίδα και την ημερομηνία «Τελευταία ενημέρωση» στην κορυφή.</p>
                 </section>
             </div>
         </div>
@@ -367,7 +452,7 @@
         </div>
     </footer>
 
-    <script type="module" src="/js/main.js?v=95"></script>
+    <script type="module" src="/js/main.js?v=96"></script>
     <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
     <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v2.9.2/dist/cookieconsent.js"></script>
     <script defer src="/js/cookieconsent-init.js"></script>

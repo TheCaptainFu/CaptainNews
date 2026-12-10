@@ -279,11 +279,20 @@ function columnHtml(heading, sub, list, column, empty) {
 export function strikesBoardHtml(articles, now = new Date(), variant = 'wide') {
     const { today, tomorrow, todayList, tomorrowList, laterList } = strikesByDay(articles, now);
     const side = variant === 'side';
+    // Toggle card; js/push.js shows it (hidden without web push) and flips aria-pressed.
     const pushBtn = `
-            <button id="strike-push-btn" type="button" hidden
-                    class="inline-flex items-center gap-2 font-condensed font-bold text-[13px] px-[12px] py-[7px] rounded-full border cursor-pointer transition-colors hover:bg-[#b91c1c] hover:text-white"
-                    style="color:${RED};border-color:${RED}">
-                <span aria-hidden="true">🔔</span><span class="push-label">Ειδοποίηση για νέες απεργίες</span>
+            <button id="strike-push-btn" type="button" hidden aria-pressed="false"
+                    class="group ${side ? 'w-full' : 'w-full sm:w-auto sm:min-w-[340px]'} flex items-center gap-3 text-left bg-white rounded-xl border border-black/10 px-[14px] py-[12px] shadow-sm hover:shadow-md hover:border-[#b91c1c]/40 aria-pressed:border-[#b91c1c]/40 disabled:opacity-60 transition cursor-pointer">
+                <span class="shrink-0 w-[38px] h-[38px] rounded-full flex items-center justify-center bg-[#b91c1c]/10 text-[#b91c1c] group-aria-pressed:bg-[#b91c1c] group-aria-pressed:text-white transition-colors">
+                    <i class="fa-solid fa-bell text-[16px]"></i>
+                </span>
+                <span class="flex-1 min-w-0">
+                    <span class="push-label block font-condensed font-bold text-[15px] leading-tight text-black">Ειδοποιήσεις για νέες απεργίες</span>
+                    <span class="push-sub block font-condensed text-[12px] leading-snug text-black/55 mt-[2px]">Μάθε πρώτος όταν ανακοινώνεται απεργία ή στάση εργασίας</span>
+                </span>
+                <span aria-hidden="true" class="shrink-0 relative w-[40px] h-[24px] rounded-full bg-zinc-300 group-aria-pressed:bg-[#b91c1c] transition-colors">
+                    <span class="absolute top-[2px] left-[2px] w-[20px] h-[20px] rounded-full bg-white shadow transition-transform group-aria-pressed:translate-x-[16px]"></span>
+                </span>
             </button>`;
     const columns = `
             ${columnHtml('Σήμερα', strikesDayLabel(today), todayList, 'today', 'Δεν έχει ανακοινωθεί απεργία ή στάση εργασίας για σήμερα.')}

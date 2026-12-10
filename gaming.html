@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/src/output.css?v=68">
+    <link rel="stylesheet" href="/src/output.css?v=69">
     <title>GAMING | CaptainNews.gr</title>
     <meta name="description" content="Τα τελευταία νέα από τον κόσμο των videogames σε πραγματικό χρόνο.">
     <meta property="og:type" content="website">
@@ -79,6 +79,11 @@
 
             <div class="flex items-center gap-3">
                 <span id="header-info" class="text-zinc-400 font-condensed font-bold text-[12px] md:text-[13px] tracking-wide whitespace-nowrap tabular-nums"></span>
+                <button id="push-bell" hidden aria-label="Ειδοποιήσεις για απεργίες" title="Ειδοποιήσεις για απεργίες" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false" class="text-zinc-300 hover:text-[#f2d06f] aria-pressed:text-[#f2d06f] aria-pressed:[&_svg]:fill-current cursor-pointer transition-colors p-2 -mr-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-[20px] h-[20px] block" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2a1.5 1.5 0 0 0-1.5 1.5v.6a6.5 6.5 0 0 0-5 6.4V15l-2 2.5V19h17v-1.5l-2-2.5v-4.5a6.5 6.5 0 0 0-5-6.4v-.6A1.5 1.5 0 0 0 12 2zM9.5 20.5a2.5 2.5 0 0 0 5 0z"/>
+                    </svg>
+                </button>
                 <button id="search-btn" aria-label="Αναζήτηση" title="Αναζήτηση" class="text-zinc-300 hover:text-[#f2d06f] cursor-pointer transition-colors p-2 -mr-2">
                     <i class="fa-solid fa-magnifying-glass text-[17px]"></i>
                 </button>
@@ -413,7 +418,7 @@
             </div>
         </div>
     </footer>
-    <script type="module" src="/js/main.js?v=95"></script>
+    <script type="module" src="/js/main.js?v=96"></script>
     <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
     <script defer src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v2.9.2/dist/cookieconsent.js"></script>
     <script defer src="/js/cookieconsent-init.js"></script>

@@ -7,6 +7,8 @@
       "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-400: oklch(70.4% 0.191 22.216);
+    --color-green-400: oklch(79.2% 0.209 151.711);
     --color-blue-400: oklch(70.7% 0.165 254.624);
     --color-zinc-100: oklch(96.7% 0.001 286.375);
     --color-zinc-200: oklch(92% 0.004 286.32);
@@ -25,6 +27,8 @@
     --text-xs--line-height: calc(1 / 0.75);
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
     --text-lg: 1.125rem;
     --text-lg--line-height: calc(1.75 / 1.125);
     --text-xl: 1.25rem;
@@ -43,6 +47,8 @@
     --tracking-wide: 0.025em;
     --tracking-wider: 0.05em;
     --tracking-widest: 0.1em;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
     --leading-relaxed: 1.625;
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
@@ -261,6 +267,9 @@
   .top-\[0px\] {
     top: 0px;
   }
+  .top-\[2px\] {
+    top: 2px;
+  }
   .top-\[6px\] {
     top: 6px;
   }
@@ -300,6 +309,9 @@
   .left-\[-8px\] {
     left: -8px;
   }
+  .left-\[2px\] {
+    left: 2px;
+  }
   .z-10 {
     z-index: 10;
   }
@@ -336,6 +348,9 @@
   .col-span-2 {
     grid-column: span 2 / span 2;
   }
+  .mx-0\.5 {
+    margin-inline: calc(var(--spacing) * 0.5);
+  }
   .mx-6 {
     margin-inline: calc(var(--spacing) * 6);
   }
@@ -344,6 +359,9 @@
   }
   .-my-\[10px\] {
     margin-block: calc(10px * -1);
+  }
+  .-mt-1 {
+    margin-top: calc(var(--spacing) * -1);
   }
   .mt-1 {
     margin-top: var(--spacing);
@@ -359,6 +377,9 @@
   }
   .mt-6 {
     margin-top: calc(var(--spacing) * 6);
+  }
+  .mt-\[2px\] {
+    margin-top: 2px;
   }
   .mt-\[3px\] {
     margin-top: 3px;
@@ -669,11 +690,17 @@
   .w-\[16px\] {
     width: 16px;
   }
+  .w-\[20px\] {
+    width: 20px;
+  }
   .w-\[34px\] {
     width: 34px;
   }
   .w-\[38\%\] {
     width: 38%;
+  }
+  .w-\[38px\] {
+    width: 38px;
   }
   .w-\[40px\] {
     width: 40px;
@@ -801,6 +828,9 @@
   .list-inside {
     list-style-position: inside;
   }
+  .list-decimal {
+    list-style-type: decimal;
+  }
   .list-disc {
     list-style-type: disc;
   }
@@ -890,6 +920,11 @@
   }
   .gap-\[20px\] {
     gap: 20px;
+  }
+  :where(.space-y-1\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
   }
   :where(.space-y-2 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -1033,6 +1068,9 @@
   .bg-\[\#3749bd\] {
     background-color: #3749bd;
   }
+  .bg-\[\#b91c1c\]\/10 {
+    background-color: color-mix(in oklab, #b91c1c 10%, transparent);
+  }
   .bg-\[\#dc2626\] {
     background-color: #dc2626;
   }
@@ -1080,6 +1118,9 @@
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-white) 70%, transparent);
     }
+  }
+  .bg-zinc-300 {
+    background-color: var(--color-zinc-300);
   }
   .bg-zinc-700 {
     background-color: var(--color-zinc-700);
@@ -1242,14 +1283,14 @@
   .py-\[6px\] {
     padding-block: 6px;
   }
-  .py-\[7px\] {
-    padding-block: 7px;
-  }
   .py-\[9px\] {
     padding-block: 9px;
   }
   .py-\[10px\] {
     padding-block: 10px;
+  }
+  .py-\[12px\] {
+    padding-block: 12px;
   }
   .py-\[14px\] {
     padding-block: 14px;
@@ -1335,6 +1376,9 @@
   .text-center {
     text-align: center;
   }
+  .text-left {
+    text-align: left;
+  }
   .text-right {
     text-align: right;
   }
@@ -1353,6 +1397,10 @@
   .text-4xl {
     font-size: var(--text-4xl);
     line-height: var(--tw-leading, var(--text-4xl--line-height));
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
   }
   .text-lg {
     font-size: var(--text-lg);
@@ -1481,6 +1529,14 @@
     --tw-leading: var(--leading-relaxed);
     line-height: var(--leading-relaxed);
   }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
   .font-black {
     --tw-font-weight: var(--font-weight-black);
     font-weight: var(--font-weight-black);
@@ -1525,17 +1581,26 @@
   .text-\(--title-color\) {
     color: var(--title-color);
   }
+  .text-\[\#0a84ff\] {
+    color: #0a84ff;
+  }
   .text-\[\#80b059\] {
     color: #80b059;
   }
   .text-\[\#3749bd\] {
     color: #3749bd;
   }
+  .text-\[\#b91c1c\] {
+    color: #b91c1c;
+  }
   .text-\[\#dc2626\] {
     color: #dc2626;
   }
   .text-\[\#f2d06f\] {
     color: #f2d06f;
+  }
+  .text-\[\#f38020\] {
+    color: #f38020;
   }
   .text-black {
     color: var(--color-black);
@@ -1544,6 +1609,12 @@
     color: color-mix(in srgb, #000 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-black) 50%, transparent);
+    }
+  }
+  .text-black\/55 {
+    color: color-mix(in srgb, #000 55%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-black) 55%, transparent);
     }
   }
   .text-black\/60 {
@@ -1555,8 +1626,14 @@
   .text-blue-400 {
     color: var(--color-blue-400);
   }
+  .text-green-400 {
+    color: var(--color-green-400);
+  }
   .text-main-yellow {
     color: var(--color-main-yellow);
+  }
+  .text-red-400 {
+    color: var(--color-red-400);
   }
   .text-white {
     color: var(--color-white);
@@ -1619,6 +1696,10 @@
   .opacity-80 {
     opacity: 80%;
   }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .shadow-2xl {
     --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -1638,6 +1719,14 @@
   .shadow-md {
     --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-sm {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
   }
   .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
@@ -1713,6 +1802,16 @@
       color: #f2d06f;
     }
   }
+  :is(:where(.group)[aria-pressed="true"] .group-aria-pressed\:translate-x-\[16px\]) {
+    --tw-translate-x: 16px;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  :is(:where(.group)[aria-pressed="true"] .group-aria-pressed\:bg-\[\#b91c1c\]) {
+    background-color: #b91c1c;
+  }
+  :is(:where(.group)[aria-pressed="true"] .group-aria-pressed\:text-white) {
+    color: var(--color-white);
+  }
   .placeholder\:text-zinc-500::placeholder {
     color: var(--color-zinc-500);
   }
@@ -1742,6 +1841,9 @@
     .hover\:border-\[\#3749bd\]:hover {
       border-color: #3749bd;
     }
+    .hover\:border-\[\#b91c1c\]\/40:hover {
+      border-color: color-mix(in oklab, #b91c1c 40%, transparent);
+    }
     .hover\:border-\[\#f2d06f\]\/50:hover {
       border-color: color-mix(in oklab, #f2d06f 50%, transparent);
     }
@@ -1750,9 +1852,6 @@
     }
     .hover\:bg-\[\#3749bd\]:hover {
       background-color: #3749bd;
-    }
-    .hover\:bg-\[\#b91c1c\]:hover {
-      background-color: #b91c1c;
     }
     .hover\:bg-\[\#f2d06f\]:hover {
       background-color: #f2d06f;
@@ -1764,6 +1863,9 @@
       .hover\:bg-main-blue\/25:hover {
         background-color: color-mix(in oklab, var(--color-main-blue) 25%, transparent);
       }
+    }
+    .hover\:bg-zinc-700:hover {
+      background-color: var(--color-zinc-700);
     }
     .hover\:bg-zinc-800:hover {
       background-color: var(--color-zinc-800);
@@ -1796,10 +1898,23 @@
       --tw-shadow: 0 0 20px var(--tw-shadow-color, rgba(55,73,189,0.3));
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
+    .hover\:shadow-md:hover {
+      --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
   }
   .focus\:outline-none:focus {
     --tw-outline-style: none;
     outline-style: none;
+  }
+  .disabled\:opacity-60:disabled {
+    opacity: 60%;
+  }
+  .aria-pressed\:border-\[\#b91c1c\]\/40[aria-pressed="true"] {
+    border-color: color-mix(in oklab, #b91c1c 40%, transparent);
+  }
+  .aria-pressed\:text-\[\#f2d06f\][aria-pressed="true"] {
+    color: #f2d06f;
   }
   @media (width >= 420px) {
     .min-\[420px\]\:h-\[28px\] {
@@ -1863,6 +1978,12 @@
     }
   }
   @media (width >= 40rem) {
+    .sm\:w-auto {
+      width: auto;
+    }
+    .sm\:min-w-\[340px\] {
+      min-width: 340px;
+    }
     .sm\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -2090,6 +2211,9 @@
   .\[\&_img\]\:max-h-\[50px\] img {
     max-height: 50px;
   }
+  .aria-pressed\:\[\&_svg\]\:fill-current[aria-pressed="true"] svg {
+    fill: currentcolor;
+  }
 }
 /*! Icons: Font Awesome Free 6.5.0 by @fontawesome - https://fontawesome.com
  * License - https://fontawesome.com/license/free (Icons: CC BY 4.0)
@@ -2197,6 +2321,9 @@
 .fa-whatsapp {
   --fa-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z'/%3E%3C/svg%3E");
   width: 0.875em;
+}
+.fa-bell {
+  --fa-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a1.5 1.5 0 0 0-1.5 1.5v.6a6.5 6.5 0 0 0-5 6.4V15l-2 2.5V19h17v-1.5l-2-2.5v-4.5a6.5 6.5 0 0 0-5-6.4v-.6A1.5 1.5 0 0 0 12 2zM9.5 20.5a2.5 2.5 0 0 0 5 0z'/%3E%3C/svg%3E");
 }
 @font-face {
   font-family: "PF DIN Text Comp";
@@ -2576,6 +2703,11 @@ body.ticker-hidden #category-bar {
   inherits: false;
   initial-value: 0 0 #0000;
 }
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
 @property --tw-blur {
   syntax: "*";
   inherits: false;
@@ -2738,6 +2870,7 @@ body.ticker-hidden #category-bar {
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
       --tw-blur: initial;
       --tw-brightness: initial;
       --tw-contrast: initial;

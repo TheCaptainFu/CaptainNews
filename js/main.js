@@ -1,13 +1,13 @@
 // ─── Imports ───────────────────────────────────────────────────────────────────
 
-import { WORKER_URL, IS_LOCAL, categoryOrder } from './config.js?v=95';
-import { buildSection, buildTopStory } from './templates.js?v=95';
-import { strikesBoardHtml } from './strikes.js?v=95';
-import { initStrikePush, initPushPrompt } from './push.js?v=95';
-import { initSearch } from './search.js?v=95';
-import { escapeHtml, safeUrl } from './utils.js?v=95';
-import { dedupeNews } from './dedupe.js?v=95';
-import { initScores } from './scores.js?v=95';
+import { WORKER_URL, IS_LOCAL, categoryOrder } from './config.js?v=96';
+import { buildSection, buildTopStory } from './templates.js?v=96';
+import { strikesBoardHtml } from './strikes.js?v=96';
+import { initStrikePush, initPushPrompt, initPushBell } from './push.js?v=96';
+import { initSearch } from './search.js?v=96';
+import { escapeHtml, safeUrl } from './utils.js?v=96';
+import { dedupeNews } from './dedupe.js?v=96';
+import { initScores } from './scores.js?v=96';
 
 // ─── News loader ───────────────────────────────────────────────────────────────
 
@@ -328,6 +328,7 @@ window.loadAllArticles = categoryKey => {
 // ─── Init ──────────────────────────────────────────────────────────────────────
 
 document.addEventListener('DOMContentLoaded', loadNews);
+document.addEventListener('DOMContentLoaded', () => initPushBell().catch(e => console.error('push:', e)));
 
 // Installed app only: ask once, a few seconds in, whether to get strike alerts.
 window.addEventListener('load', () => setTimeout(() => initPushPrompt().catch(e => console.error('push:', e)), 3000));
