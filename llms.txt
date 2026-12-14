@@ -19,4 +19,5 @@
 
 - [Επικοινωνία](https://captainnews.gr/contact)
 - [Πολιτική Απορρήτου](https://captainnews.gr/policy)
+- [Όροι Χρήσης](https://captainnews.gr/terms)
 - [Sitemap](https://captainnews.gr/sitemap.xml)

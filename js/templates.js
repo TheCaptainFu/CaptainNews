@@ -1,7 +1,22 @@
 // ─── Imports ───────────────────────────────────────────────────────────────────
 
-import { categoryDisplayNames, categoryAccents, sourceUrls, INITIAL_VISIBLE_COUNT } from './config.js?v=96';
-import { stripHtml, timeAgo, escapeHtml, safeUrl } from './utils.js?v=96';
+import { categoryDisplayNames, categoryAccents, sourceUrls, INITIAL_VISIBLE_COUNT } from './config.js?v=97';
+import { stripHtml, timeAgo, escapeHtml, safeUrl } from './utils.js?v=97';
+
+// Publishers' right (ν. 2121/1993 άρθρο 52 ι΄, Οδηγία 2019/790 άρθρο 15) only exempts
+// hyperlinks and *very short* extracts, so a card shows one sentence at most:
+// the first sentence if it fits, otherwise cut at a word boundary. Never a whole lead.
+export const SNIPPET_MAX = 150;
+export function snippet(text, max = SNIPPET_MAX) {
+    const t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    const sentence = t.match(/^.{20,}?[.!;?…](?=\s|$)/u)?.[0];
+    if (sentence && sentence.length <= max) return sentence;
+    if (t.length <= max) return t;
+    const cut = t.slice(0, max);
+    const space = cut.lastIndexOf(' ');
+    return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,.;:·–-]+$/u, '')}…`;
+}
 
 // ─── Public API ────────────────────────────────────────────────────────────────
 
@@ -528,7 +543,7 @@ function magazineFeatured(article, artIndex, categoryKey, accent, accentColor) {
     const titleColor       = accent?.titleColor || '#ffffff';
     const descriptionColor = accent?.descriptionColor || 'rgba(255,255,255,0.8)';
     const description = article.descriptionText
-        ? escapeHtml(article.descriptionText.substring(0, 200)) + '...'
+        ? escapeHtml(snippet(article.descriptionText))
         : 'Διαβάστε περισσότερα για το θέμα στην πηγή.';
 
     return `
@@ -592,7 +607,7 @@ function card(article, artIndex, categoryKey, accent, accentColor, visibleCount 
         ? `${paddingClass} flex flex-col justify-center w-full md:w-6/12`
         : `${paddingClass} flex flex-col flex-grow`;
 
-    const charLimit   = isFeatured ? 350 : 110;
+    const charLimit   = isFeatured ? SNIPPET_MAX : 110;
     const cardBg      = accent?.cardBg || '';
     const bgStyle     = cardBg ? `background-color:${cardBg};` : '';
     const cardBgAttr  = `style="${bgStyle}--card-source-border:${accentColor};--card-hover-color:${accent?.hoverColor || '#f2d06f'}"`;
@@ -601,7 +616,7 @@ function card(article, artIndex, categoryKey, accent, accentColor, visibleCount 
     const descriptionColor = accent?.descriptionColor || 'rgba(255,255,255,0.8)';
 
     const description = article.descriptionText
-        ? escapeHtml(article.descriptionText.substring(0, charLimit)) + '...'
+        ? escapeHtml(snippet(article.descriptionText, charLimit))
         : 'Διαβάστε περισσότερα για το θέμα στην πηγή.';
 
     return `

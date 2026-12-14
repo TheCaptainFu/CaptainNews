@@ -64,6 +64,7 @@ const EXTRA_PAGES = [
     { file: 'index.html',         navKey: 'home',   bodyCategory: null, h1Text: 'CaptainNews.gr — Ειδήσεις σε πραγματικό χρόνο από Ελλάδα και τον κόσμο', skeletonKeys: CATEGORY_KEYS, home: true },
     { file: 'policy.html',        navKey: 'policy',  bodyCategory: null, h1Text: null, skeletonKeys: null },
     { file: 'contact.html',       navKey: 'contact', bodyCategory: null, h1Text: null, skeletonKeys: null },
+    { file: 'terms.html',         navKey: 'terms',   bodyCategory: null, h1Text: null, skeletonKeys: null },
 ];
 
 function navClass(active) {
@@ -85,6 +86,7 @@ function buildSidebarNav(navKey) {
     lines.push(`                <p class="px-4 pt-3 pb-1 text-zinc-400 text-xs font-condensed font-bold uppercase tracking-widest">Άλλα</p>`);
     lines.push(`                <a href="/contact" class="block px-4 py-3 text-white font-condensed font-bold rounded-lg ${navClass(navKey === 'contact')} transition-all"><i class="fa-solid fa-envelope mr-3"></i>ΕΠΙΚΟΙΝΩΝΙΑ</a>`);
     lines.push(`                <a href="/policy" class="block px-4 py-3 text-white font-condensed font-bold rounded-lg ${navClass(navKey === 'policy')} transition-all"><i class="fa-solid fa-shield-halved mr-3"></i>ΠΟΛΙΤΙΚΗ ΑΠΟΡΡΗΤΟΥ</a>`);
+    lines.push(`                <a href="/terms" class="block px-4 py-3 text-white font-condensed font-bold rounded-lg ${navClass(navKey === 'terms')} transition-all"><i class="fa-solid fa-landmark mr-3"></i>ΟΡΟΙ ΧΡΗΣΗΣ</a>`);
     return lines.join('\n');
 }
 

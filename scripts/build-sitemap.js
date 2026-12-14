@@ -22,6 +22,7 @@ const urls = [
     })),
     { loc: 'https://captainnews.gr/contact', changefreq: 'monthly', priority: '0.5' },
     { loc: 'https://captainnews.gr/policy',  changefreq: 'monthly', priority: '0.5' },
+    { loc: 'https://captainnews.gr/terms',   changefreq: 'monthly', priority: '0.4' },
 ];
 
 const body = urls.map(u => `    <url>

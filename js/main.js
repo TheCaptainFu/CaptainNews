@@ -1,13 +1,13 @@
 // ─── Imports ───────────────────────────────────────────────────────────────────
 
-import { WORKER_URL, IS_LOCAL, categoryOrder } from './config.js?v=96';
-import { buildSection, buildTopStory } from './templates.js?v=96';
-import { strikesBoardHtml } from './strikes.js?v=96';
-import { initStrikePush, initPushPrompt, initPushBell } from './push.js?v=96';
-import { initSearch } from './search.js?v=96';
-import { escapeHtml, safeUrl } from './utils.js?v=96';
-import { dedupeNews } from './dedupe.js?v=96';
-import { initScores } from './scores.js?v=96';
+import { WORKER_URL, IS_LOCAL, categoryOrder } from './config.js?v=97';
+import { buildSection, buildTopStory } from './templates.js?v=97';
+import { strikesBoardHtml } from './strikes.js?v=97';
+import { initStrikePush, initPushPrompt, initPushBell, isIOS, isInstalledApp, SHARE_ICON } from './push.js?v=97';
+import { initSearch } from './search.js?v=97';
+import { escapeHtml, safeUrl } from './utils.js?v=97';
+import { dedupeNews } from './dedupe.js?v=97';
+import { initScores } from './scores.js?v=97';
 
 // ─── News loader ───────────────────────────────────────────────────────────────
 
@@ -280,9 +280,10 @@ window.loadAllArticles = categoryKey => {
 };
 
 // ─── Install banner (PWA) ───────────────────────────────────────────────────────
-// beforeinstallprompt only fires on Chromium browsers (Android/desktop Chrome,
-// Edge) that already meet the install criteria — iOS Safari has no equivalent
-// API, so there's no reliable way to trigger a custom prompt there.
+// Android / desktop Chromium: beforeinstallprompt lets us show the real install dialog.
+// iPhone/iPad: Apple offers no install API at all, so the same banner (and the menu
+// button) open a sheet with the manual steps: Κοινοποίηση → Προσθήκη στην οθόνη Αφετηρίας.
+// Already running as the installed app: nothing to offer, the menu button hides.
 (() => {
     const banner    = document.getElementById('install-banner');
     const btn       = document.getElementById('install-btn');
@@ -294,8 +295,38 @@ window.loadAllArticles = categoryKey => {
     const DISMISS_DAYS = 14;
 
     function wasDismissedRecently() {
-        const ts = Number(localStorage.getItem(DISMISS_KEY));
-        return ts && (Date.now() - ts) < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+        try {
+            const ts = Number(localStorage.getItem(DISMISS_KEY));
+            return ts && (Date.now() - ts) < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+        } catch { return false; }
+    }
+    const rememberDismiss = () => { try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch {} };
+
+    if (isInstalledApp()) {
+        menuBtn?.classList.add('hidden');
+        return;
+    }
+
+    dismiss?.addEventListener('click', () => {
+        banner.classList.add('hidden');
+        rememberDismiss();
+    });
+
+    if (isIOS()) {
+        const openSheet = () => {
+            banner?.classList.add('hidden');
+            rememberDismiss();
+            showIosInstallSheet();
+        };
+        if (btn) btn.textContent = 'Πώς;';
+        btn?.addEventListener('click', openSheet);
+        menuBtn?.addEventListener('click', openSheet);
+        if (banner && !wasDismissedRecently()) {
+            const sub = banner.querySelector('p + p');
+            if (sub) sub.textContent = 'Στην οθόνη σου, με ειδοποιήσεις για απεργίες';
+            setTimeout(() => banner.classList.remove('hidden'), 4000);
+        }
+        return;
     }
 
     let deferredPrompt = null;
@@ -317,13 +348,52 @@ window.loadAllArticles = categoryKey => {
     btn?.addEventListener('click', triggerInstall);
     menuBtn?.addEventListener('click', triggerInstall);
 
-    dismiss?.addEventListener('click', () => {
-        banner.classList.add('hidden');
-        localStorage.setItem(DISMISS_KEY, String(Date.now()));
-    });
-
     window.addEventListener('appinstalled', () => banner?.classList.add('hidden'));
 })();
+
+function showIosInstallSheet() {
+    document.getElementById('ios-install-sheet')?.remove();
+    // Close the side menu if the sheet was opened from it.
+    document.getElementById('close-sidebar')?.click();
+
+    const step = (n, html) => `
+        <li class="flex items-start gap-3">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#3749bd] text-white text-xs font-bold flex items-center justify-center">${n}</span>
+            <span class="text-zinc-200 text-sm leading-snug pt-0.5">${html}</span>
+        </li>`;
+
+    const sheet = document.createElement('div');
+    sheet.id = 'ios-install-sheet';
+    sheet.className = 'fixed inset-0 z-[90] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3';
+    sheet.innerHTML = `
+        <div role="dialog" aria-modal="true" aria-labelledby="ios-install-title" class="w-full max-w-[420px] bg-zinc-900 border border-zinc-700 rounded-2xl shadow-2xl p-5">
+            <div class="flex items-center gap-3 mb-4">
+                <img src="/icons/pwa.png?v=2" alt="" width="44" height="44" class="w-11 h-11 rounded-xl">
+                <div>
+                    <p id="ios-install-title" class="text-white font-condensed font-bold text-base">Βάλε το CaptainNews στο iPhone σου</p>
+                    <p class="text-zinc-400 text-xs">Ανοίγει σαν εφαρμογή, με ειδοποιήσεις για απεργίες</p>
+                </div>
+            </div>
+            <ol class="space-y-3">
+                ${step(1, `Πάτα το κουμπί <b class="text-white">Κοινοποίηση</b> ${SHARE_ICON}<br><span class="text-zinc-500 text-xs">Στο Safari είναι κάτω (ή μέσα στο ⋯), στον Chrome πάνω δεξιά.</span>`)}
+                ${step(2, `Κατέβα λίγο και πάτα <b class="text-white">«Προσθήκη στην οθόνη Αφετηρίας»</b>`)}
+                ${step(3, `Πάτα <b class="text-white">«Προσθήκη»</b> και άνοιξε το CaptainNews από το νέο εικονίδιο`)}
+            </ol>
+            <button type="button" data-close class="mt-5 w-full bg-[#3749bd] hover:bg-[#2c3a99] text-white text-sm font-condensed font-bold py-2.5 rounded-lg transition-colors cursor-pointer">Κατάλαβα</button>
+        </div>`;
+
+    const close = () => {
+        sheet.remove();
+        document.removeEventListener('keydown', onKey);
+    };
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    sheet.addEventListener('click', e => {
+        if (e.target === sheet || e.target.closest('[data-close]')) close();
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(sheet);
+    sheet.querySelector('[data-close]').focus({ preventScroll: true });
+}
 
 // ─── Init ──────────────────────────────────────────────────────────────────────
 

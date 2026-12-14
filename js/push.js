@@ -13,7 +13,7 @@
 // shows up in the feeds (worker.js → runAlerts / /push). The push carries no
 // data: sw.js fetches the text from /push-latest when it arrives.
 
-import { WORKER_URL, VAPID_PUBLIC_KEY } from './config.js?v=96';
+import { WORKER_URL, VAPID_PUBLIC_KEY } from './config.js?v=97';
 
 const PROMPT_KEY = 'pushPromptAnswered';
 const CHANGED = 'strike-push-changed';
@@ -26,11 +26,11 @@ const keyBytes = s => {
 const pushSupported = () =>
     !!VAPID_PUBLIC_KEY && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
-const isInstalledApp = () =>
+export const isInstalledApp = () =>
     window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
 
 // iPadOS reports itself as a Mac, hence the touch check.
-const isIOS = () =>
+export const isIOS = () =>
     /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 async function tellWorker(path, endpoint) {
@@ -123,7 +123,7 @@ export async function initStrikePush() {
 
 const BTN_PRIMARY = 'w-full bg-[#3749bd] hover:bg-[#2c3a99] disabled:opacity-60 text-white text-sm font-condensed font-bold px-4 py-2.5 rounded-lg transition-colors cursor-pointer';
 const BTN_SECONDARY = 'w-full bg-zinc-800 hover:bg-zinc-700 disabled:opacity-60 text-zinc-200 text-sm font-condensed font-bold px-4 py-2.5 rounded-lg transition-colors cursor-pointer';
-const SHARE_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="inline-block w-4 h-4 -mt-1 mx-0.5 text-[#0a84ff]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Κοινοποίηση"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+export const SHARE_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="inline-block w-4 h-4 -mt-1 mx-0.5 text-[#0a84ff]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Κοινοποίηση"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
 
 function panelHtml(state) {
     const head = (title, text) =>
@@ -143,7 +143,7 @@ function panelHtml(state) {
             return head('Ειδοποιήσεις στο iPhone',
                 'Στο iPhone οι ειδοποιήσεις λειτουργούν μόνο από την εφαρμογή CaptainNews. Χρειάζεται 1 λεπτό:')
                 + `<ol class="list-decimal list-inside text-zinc-300 text-sm mt-3 space-y-1.5">
-                     <li>Πάτα το κουμπί Κοινοποίηση ${SHARE_ICON} του Safari</li>
+                     <li>Πάτα το κουμπί Κοινοποίηση ${SHARE_ICON} (στο Safari κάτω ή μέσα στο ⋯)</li>
                      <li>Επίλεξε <b class="text-white">«Προσθήκη στην οθόνη Αφετηρίας»</b></li>
                      <li>Άνοιξε το CaptainNews από το εικονίδιο και πάτα το 🔔</li>
                    </ol>
